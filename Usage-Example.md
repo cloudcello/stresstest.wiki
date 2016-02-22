@@ -11,6 +11,8 @@ This package allows to make sure most of the edge-case behavior of a function is
 3) Run the test (after preparing a function to be tested along with test data).  
 4) Print a test summary and plot the inputs associated with errors.  
 
+### Part 1: Preliminary Analysis
+_Do not run unless you have ~ half an hour for over 40K tests. Run code from 'Part 2' below._
 ``` r
 # Step 1: creating sets of arguments
 r <- list()
@@ -106,6 +108,7 @@ Stresstest: Summary
 The summary above shows that the main arguments that might potentially explain the variability in the 'error' outcome are 3, 5, and 6. So it makes sense to make a smaller test and study each combination of arguments. This has been done just below.
 ***
 
+### Part 2: Use This Part to Run as an Example
 ``` r
 r <- list()
 r$R                = list( pr )
@@ -169,4 +172,6 @@ Stresstest: Summary
 The chart clearly shows that the middle option of the argument 'weights' has the most associated error outcomes. This was visible from the text summary as well.  
 At the same time, the 3rd option of the argument 'method' is associated with fewer errors than the rest. A closer examination showed that this option ("historical") is no longer supported by the code.
 
+### Conclusion
+This small demonstration shows how one can find both anomalies and spots in the code that might require primary attention using brute force stress testing and visual analysis.
 

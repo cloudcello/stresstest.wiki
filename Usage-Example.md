@@ -1,4 +1,5 @@
-## First Draft Example (Please Provide Your Feedback)
+## First Draft Example 
+**(Please, Provide Feedback)**
 
 This package was developed after debugging and trying to fix the function ES() from the PerformanceAnalytics package.
 The function has multiple parameters and there are multiple functions supported by Fortran code with their own specifics. 
@@ -173,5 +174,5 @@ The chart clearly shows that the middle option of the argument 'weights' has the
 At the same time, the 3rd option of the argument 'method' is associated with fewer errors than the rest. A closer examination showed that this option ("historical") is no longer supported by the code.
 
 ### Conclusion
-This small demonstration shows how one can find both anomalies and spots in the code that might require primary attention using brute force stress testing and visual analysis.
+This small demonstration shows how one can find spots in the code that might require attention and anomalies using brute force stress testing and visual analysis.
 

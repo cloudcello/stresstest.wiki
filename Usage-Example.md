@@ -1,4 +1,4 @@
-## Temporary Example, Used to Get Feedback
+## First Draft Example (Please Provide Your Feedback)
 
 This package was developed after debugging and trying to fix the function ES() from the PerformanceAnalytics package.
 The function has multiple parameters and there are multiple functions supported by Fortran code with their own specifics. 

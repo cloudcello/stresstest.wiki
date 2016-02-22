@@ -1,14 +1,14 @@
-## Example 1:
+## Temporary Example, Used to Get Feedback
 
-This package was developed while debugging the function ES() from the PerformanceAnalytics package.
+This package was developed after debugging and trying to fix the function ES() from the PerformanceAnalytics package.
 The function has multiple parameters and there are multiple functions supported by Fortran code with their own specifics. 
-Sometimes an error output state is valid; however, sometimes it can be useful to know what combination of inputs can produce error states within a function.
+Sometimes an error output state is valid; however, sometimes it can be useful to know what specific combinations of inputs can force a function to generate errors, say, for some very time consuming operations.
 
-This package allows to make sure most of the edge-case behavior of the function is known in 4 simple steps.
+This package allows to make sure most of the edge-case behavior of a function is known in 4 simple steps.
 
 1) Create a register of all the argument options to be tested.  
 2) Generate all possible combinations of arguments.  
-3) Run the test (after preparing a function to be tested along with data).  
+3) Run the test (after preparing a function to be tested along with test data).  
 4) Print a test summary and plot the inputs associated with errors.  
 
 ``` r
@@ -167,6 +167,6 @@ Stresstest: Summary
 ![plot.test_output](http://i.imgur.com/7iEYrCX.png)
 
 The chart clearly shows that the middle option of the argument 'weights' has the most associated error outcomes. This was visible from the text summary as well.  
-At the same time, the 3rd option of the argument 'method' is associated with much fewer errors than the rest. A closer examination showed that this option is no longer supported by the code.
+At the same time, the 3rd option of the argument 'method' is associated with fewer errors than the rest. A closer examination showed that this option ("historical") is no longer supported by the code.
 
 

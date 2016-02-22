@@ -4,7 +4,7 @@ This package was developed while debugging the function ES() from the Performanc
 The function has multiple parameters and there are multiple functions supported by Fortran code with their own specifics. 
 Sometimes an error output state is valid; however, sometimes it can be useful to know what combination of inputs can produce error states within a function.
 
-To make sure most of the edge-case behavior of the function is known, this package allows to do the following:
+This package allows to make sure most of the edge-case behavior of the function is known in 4 simple steps.
 
 1) Create a register of all the options for all the arguments that need to be tested.
 
@@ -47,14 +47,12 @@ The following objects are available within the testing environment:
 [1] "arg_register"           "container_test_args"    "container_test_results" "result_slot_max"        "result_slot_next"  
 ```
 
-3) load the package of the function to be tested and data (stored as 'package data' within this package)
+3) Load the package of the function to be tested and data (stored as 'package data' within this package) and run the test.
 ``` r
 require(PerformanceAnalytics)
 data(ES_test_data)
-```
 
-3) Run the test
-``` r
+# Run the test
 apply.argset(FUN="ES")
 ```
 
@@ -65,9 +63,67 @@ Test results were saved in the test environment in 'container_test_results'
 Test data was saved in ../Documents as StressTest_ES_2016-02-22-22-29-56.RData
 ```
 
-4) Print a test summary
+4) Print a test summary and plot the inputs associated with error steps (if necessary)
 ``` r
 test_summary()
+plot.tests()
+```
+
+```
+Stresstest: Argument-Option Combination Results
+========================================================
+  ARG~OPT        Arg Name        PASS    FAIL    FAIL%
+--------------------------------------------------------
+   1 ~  1    R                  21888   19584    47.2
+   2 ~  1    p                  10944    9792    47.2
+   2 ~  2    p                  10944    9792    47.2
+   3 ~  1    method              4608    5760    55.6
+   3 ~  2    method              4608    5760    55.6
+   3 ~  3    method              8064    2304    22.2
+   3 ~  4    method              4608    5760    55.6
+   4 ~  1    clean               5472    4896    47.2
+   4 ~  2    clean               5472    4896    47.2
+   4 ~  3    clean               5472    4896    47.2
+   4 ~  4    clean               5472    4896    47.2
+   5 ~  1    portfolio_method    9216    4608    33.3
+   5 ~  2    portfolio_method    3456   10368    75.0
+   5 ~  3    portfolio_method    9216    4608    33.3
+   6 ~  1    weights            10368    3456    25.0
+   6 ~  2    weights             1152   12672    91.7
+   6 ~  3    weights            10368    3456    25.0
+   7 ~  1    mu                 10944    9792    47.2
+   7 ~  2    mu                 10944    9792    47.2
+   8 ~  1    sigma              10944    9792    47.2
+   8 ~  2    sigma              10944    9792    47.2
+   9 ~  1    m3                 10944    9792    47.2
+   9 ~  2    m3                 10944    9792    47.2
+  10 ~  1    m4                 10944    9792    47.2
+  10 ~  2    m4                 10944    9792    47.2
+  11 ~  1    invert              7296    6528    47.2
+  11 ~  2    invert              7296    6528    47.2
+  11 ~  3    invert              7296    6528    47.2
+  12 ~  1    operational         7296    6528    47.2
+  12 ~  2    operational         7296    6528    47.2
+  12 ~  3    operational         7296    6528    47.2
+========================================================
+
+Stresstest: Summary
+==============================================================================
+      Arg Name               Failure Rate Contribution, % (Max - Min)         
+------------------------------------------------------------------------------
+                 R   0.0  '                                                  '
+                 p   0.0  '                                                  '
+            method  33.3  '*****************                                 '
+             clean   0.0  '                                                  '
+  portfolio_method  41.7  '*********************                             '
+           weights  66.7  '*********************************                 '
+                mu   0.0  '                                                  '
+             sigma   0.0  '                                                  '
+                m3   0.0  '                                                  '
+                m4   0.0  '                                                  '
+            invert   0.0  '                                                  '
+       operational   0.0  '                                                  '
+==============================================================================
 ```
 
 ```
@@ -99,10 +155,6 @@ Stresstest: Summary
 ==============================================================================
 ```    
 
-5) Plot the input states of the function correlated with 'error' output states
-``` r
-plot.tests()
-```
 
 ![plot.test_output](http://i.imgur.com/7iEYrCX.png)
 

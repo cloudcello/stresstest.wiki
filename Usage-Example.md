@@ -49,7 +49,7 @@ Notes:
 '\__MISSING\__' indicates that an argument will be omitted.  
 'pr' is the name of the dataset to be used.  
 
-
+The code above produced the following output.
 ```
 Stresstest: Argument-Option Combination Results
 ========================================================
@@ -139,6 +139,7 @@ apply.argset(FUN="ES")
 test_summary()
 plot.tests()
 ```
+The code above produced the following output.
 ```
 Stresstest: Argument-Option Combination Results
 ========================================================
@@ -175,4 +176,3 @@ At the same time, the 3rd option of the argument 'method' is associated with few
 
 ### Conclusion
 This small demonstration shows how one can find spots in the code that might require attention and anomalies using brute force stress testing and visual analysis.
-

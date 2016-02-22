@@ -6,11 +6,15 @@ Sometimes an error output state is valid; however, sometimes it can be useful to
 
 This package allows to make sure most of the edge-case behavior of the function is known in 4 simple steps.
 
-1) Create a register of all the options for all the arguments that need to be tested.
+1) Create a register of all the argument options to be tested.  
+2) Generate all possible combinations of arguments.  
+3) Run the test (after preparing a function to be tested along with data).  
+4) Print a test summary and plot the inputs associated with errors.  
 
 ``` r
+# Step 1: creating sets of arguments
 r <- list()
-r$R                = list( pr ) # TODO: variable name as character string ?
+r$R                = list( pr )
 r$p                = list( 0.95, "__MISSING__" )
 r$method           = list( "modified", "gaussian", "historical", "__MISSING__" )
 r$clean            = list( "none", "boudt", "geltner", "__MISSING__" )
@@ -23,51 +27,25 @@ r$m4               = list( "NULL", "__MISSING__" )
 r$invert           = list( "TRUE", "FALSE", "__MISSING__" )
 r$operational      = list( "TRUE", "FALSE", "__MISSING__" )
 str(r) # visually double-check the result
+
+# Step 2: Generate all argument-option combinations
+generate.argset(arg_register = r)
+
+# Step 3: Load the package of the function to be tested and data (if needed) and run the test.
+require(PerformanceAnalytics)
+data(ES_test_data) # contains the 'pr' object used with the R argument
+
+# Run the test
+apply.argset(FUN="ES")
+
+# Step 4: Print a test summary and plot the inputs associated with error steps (if necessary)
+test_summary()
+plot.tests()
 ```
 Notes:  
 '\__MISSING\__' indicates that an argument will be omitted.  
 'pr' is the name of the dataset to be used.  
 
-2) Generate all the possible combinations of argument-option pairs
-``` r
-generate.argset(arg_register = r)
-```
-the package should produce output similar to the following:
-```
-----------------------------------------------------------------------
-Generating argset
-----------------------------------------------------------------------
- logi [1:41472, 1:12] NA NA NA NA NA NA ...
- chr [1:41472] "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "" ...
-----------------------------------------------------------------------
-Result: SUCCESS.
-Returning test combinations of arguments within an environment
-----------------------------------------------------------------------
-The following objects are available within the testing environment:
-[1] "arg_register"           "container_test_args"    "container_test_results" "result_slot_max"        "result_slot_next"  
-```
-
-3) Load the package of the function to be tested and data (stored as 'package data' within this package) and run the test.
-``` r
-require(PerformanceAnalytics)
-data(ES_test_data)
-
-# Run the test
-apply.argset(FUN="ES")
-```
-
-At the end of the test, the package will print something similar to this:
-```
-Test results were saved in the test environment in 'container_test_results'
-[1] "arg_register"           "container_test_args"    "container_test_results" "result_slot_max"        "result_slot_next"      
-Test data was saved in ../Documents as StressTest_ES_2016-02-22-22-29-56.RData
-```
-
-4) Print a test summary and plot the inputs associated with error steps (if necessary)
-``` r
-test_summary()
-plot.tests()
-```
 
 ```
 Stresstest: Argument-Option Combination Results
@@ -125,7 +103,38 @@ Stresstest: Summary
        operational   0.0  '                                                  '
 ==============================================================================
 ```
+The summary above shows that the main arguments that might potentially explain the variability in the 'error' outcome are 3, 5, and 6. So it makes sense to make a smaller test and study each combination of arguments. This has been done just below.
+***
 
+``` r
+r <- list()
+r$R                = list( pr )
+# r$p                = list( 0.95, "__MISSING__" )
+r$method           = list( "modified", "gaussian", "historical", "__MISSING__" )
+# r$clean            = list( "none", "boudt", "geltner", "__MISSING__" )
+r$portfolio_method = list( "single", "component", "__MISSING__" )
+r$weights          = list( "NULL", c(1.0), "__MISSING__" )
+# r$mu               = list( "NULL", "__MISSING__" )
+# r$sigma            = list( "NULL", "__MISSING__" )
+# r$m3               = list( "NULL", "__MISSING__" )
+# r$m4               = list( "NULL", "__MISSING__" )
+# r$invert           = list( "TRUE", "FALSE", "__MISSING__" )
+# r$operational      = list( "TRUE", "FALSE", "__MISSING__" )
+
+# Step 2: Generate all argument-option combinations
+generate.argset(arg_register = r)
+
+# Step 3: Load the package of the function to be tested and data (if needed) and run the test.
+require(PerformanceAnalytics)
+data(ES_test_data) # contains the 'pr' object used with the R argument
+
+# Run the test
+apply.argset(FUN="ES")
+
+# Step 4: Print a test summary and plot the inputs associated with error steps (if necessary)
+test_summary()
+plot.tests()
+```
 ```
 Stresstest: Argument-Option Combination Results
 ========================================================
@@ -155,51 +164,9 @@ Stresstest: Summary
 ==============================================================================
 ```    
 
-
 ![plot.test_output](http://i.imgur.com/7iEYrCX.png)
 
+The chart clearly shows that the middle option of the argument 'weights' has the most associated error outcomes. This was visible from the text summary as well.  
+At the same time, the 3rd option of the argument 'method' is associated with much fewer errors than the rest. A closer examination showed that this option is no longer supported by the code.
 
-***
-``` r
 
-    r <- list()
-    r$R                = list( pr ) # TODO: variable name as character string ?
-    # r$p                = list( 0.95, "__MISSING__" )
-    r$method           = list( "modified", "gaussian", "historical", "__MISSING__" )
-    # r$clean            = list( "none", "boudt", "geltner", "__MISSING__" )
-    r$portfolio_method = list( "single", "component", "__MISSING__" )
-    r$weights          = list( "NULL", c(1.0), "__MISSING__" )
-    # r$mu               = list( "NULL", "__MISSING__" )
-    # r$sigma            = list( "NULL", "__MISSING__" )
-    # r$m3               = list( "NULL", "__MISSING__" )
-    # r$m4               = list( "NULL", "__MISSING__" )
-    # r$invert           = list( "TRUE", "FALSE", "__MISSING__" )
-    # r$operational      = list( "TRUE", "FALSE", "__MISSING__" )
-```
-and check again:
-```
-str(r)
-List of 4
- $ R               :List of 1
-  ..$ :An ‘xts’ object on 2002-10-21/2002-10-31 containing:
-  Data: num [1:10, 1] 0 0 0 0 0 0 0 0 0 0
- - attr(*, "dimnames")=List of 2
-  ..$ : chr [1:10] "GBPUSD.DailyEndEq" "GBPUSD.DailyEndEq" "GBPUSD.DailyEndEq" "GBPUSD.DailyEndEq" ...
-  ..$ : chr "GBPUSD.DailyEndEq"
-  Indexed by objects of class: [Date] TZ: 
-  xts Attributes:  
- NULL
- $ method          :List of 4
-  ..$ : chr "modified"
-  ..$ : chr "gaussian"
-  ..$ : chr "historical"
-  ..$ : chr "__MISSING__"
- $ portfolio_method:List of 3
-  ..$ : chr "single"
-  ..$ : chr "component"
-  ..$ : chr "__MISSING__"
- $ weights         :List of 3
-  ..$ : chr "NULL"
-  ..$ : num 1
-  ..$ : chr "__MISSING__"
-```

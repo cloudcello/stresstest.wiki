@@ -1,16 +1,16 @@
 ## First Draft Example 
 **(Please, Provide Feedback)**
 
-This package was developed after debugging and trying to fix the function ES() from the PerformanceAnalytics package.
-The function has multiple parameters and there are multiple functions supported by Fortran code with their own specifics. 
-Sometimes an error output state is valid; however, sometimes it can be useful to know what specific combinations of inputs can force a function to generate errors, say, for some very time consuming operations.
+This package was developed after debugging and trying to fix a function with multiple arguments and multiple Fortran functions underneath with their own specifics. 
 
-This package allows to make sure most of the edge-case behavior of a function is known in 4 simple steps.
+Sometimes an error output state is valid. In some cases, however, (e.g.: for some very time consuming operations) it may be useful to know what specific inputs force a function to generate errors.
+
+This package allows to test function behavior in 4 simple steps:
 
 1) Create a register of all the argument options to be tested.  
 2) Generate all possible combinations of arguments.  
 3) Run the test (after preparing a function to be tested along with test data).  
-4) Print a test summary and plot the inputs associated with errors.  
+4) Print a test summary and plot inputs associated with errors.  
 
 ### Part 1: Preliminary Analysis
 _Do not run unless you have ~ half an hour for over 40K tests. Run code from 'Part 2' below._

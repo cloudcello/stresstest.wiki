@@ -1,18 +1,20 @@
-**First Draft**
+**Draft**
 
 The need to assure fault tolerance usually arises in the context of time consuming operations. Such operations might include, for example, long parameter set scans using functions built upon Fortran or C code. While errors in R could be caught using try/tryCatch/etc., error states arising outside the R language environment might cause crashes and lost CPU time.
 
-This package allows to identify arguments that cause errors. It also can help in debugging and adjusting undesirable behavior of a function.
+This package allows to identify arguments that cause errors. The package can also help in debugging and adjusting undesirable behavior of a function.
 
-The stress testing process involves 4 simple steps:
+The testing process involves 4 simple steps.
 
-1) Create a register (r) of all the argument options to be tested.  
-2) Run generate.argset(r) to generate all possible combinations of arguments.  
-3) Run apply.argset(FUN="function") to run the test.  
-4) Run test_summary();plot.tests() to produce a test summary and plot argument combinations associated with 'error' states.  
+1) Create a register `(r)` of all the argument options to be tested.  
+2) Run `generate.argset(r)` to generate all possible combinations of argument values.  
+3) Run `apply.argset(FUN="function")` to run the test.  
+4) Run `test_summary(); plot.tests()` to produce a test summary and plot argument combinations associated with 'error' states.  
 
-### Part 1: Preliminary Analysis
-_Do not run unless you have ~ half an hour for over 40K tests. Run code from 'Part 2' below._
+The following example goes through this process twice: the first time -- to identify what arguments are associated with errors, and the second time -- to identify specific combinations of values for those arguments.
+
+### Test 1: Identifying Arguments
+_Do not run unless you have time for over 40K tests. Use code from 'Test 2' below._
 ``` r
 # Step 1: creating sets of arguments
 r <- list()
@@ -108,7 +110,8 @@ Stresstest: Summary
 The summary above shows that the main arguments that might potentially explain the variability in the 'error' outcome are 3, 5, and 6. So it makes sense to make a smaller test and study each combination of arguments. This has been done just below.
 ***
 
-### Part 2: Use This Part to Run as an Example
+### Part 2: Identifying Specific Combinations
+_Run the following as an example (36 tests should take just a couple of seconds)._
 ``` r
 r <- list()
 r$R                = list( pr )
@@ -176,6 +179,6 @@ At the same time, the 3rd option of the argument 'method' is associated with few
 ### Conclusion
 This small demonstration shows how one can find spots in the code that might require attention using brute force stress testing and visual analysis.
 
-### PS
-The error log from the second test (Part 2) can be viewed [here](https://www.irccloud.com/pastebin/8JkiISjK/).  
-The 'parallel plot' from the first iteration (Part 1) can be viewed [here](http://i.imgur.com/EMdXfTX.png).  
+### Appendix
+A log from Test 2 can be viewed [here](https://www.irccloud.com/pastebin/8JkiISjK/).  
+A 'parallel plot' from Test 1 can be viewed [here](http://i.imgur.com/EMdXfTX.png).  

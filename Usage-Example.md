@@ -1,15 +1,15 @@
 **First Draft**
 
-This package was developed after debugging and trying to fix a function with multiple arguments and multiple Fortran functions underneath with their own specifics. 
+The need to assure fault tolerance usually arises in the context of time consuming operations. Such operations might include, for example, long parameter set scans using functions built upon Fortran or C code. While errors in R could be caught using try/tryCatch/etc., error states arising outside the R language environment might cause crashes and lost CPU time.
 
-Sometimes an error output state is valid. In some cases, however, (e.g.: for some very time consuming operations) it may be useful to know what specific inputs force a function to generate errors.
+This package allows to perform stress testing on a function to find out know what specific combination of inputs force a function to generate errors.
 
-This package allows to test function behavior in 4 simple steps:
+The stress testing process involves 4 simple steps:
 
-1) Create a register of all the argument options to be tested.  
-2) Generate all possible combinations of arguments.  
-3) Run the test (after preparing a function to be tested along with test data).  
-4) Print a test summary and plot inputs associated with errors.  
+1) Create a register (r) of all the argument options to be tested.  
+2) Run generate.argset(r) to generate all possible combinations of arguments.  
+3) Run apply.argset(FUN="function") to run the test. 
+4) Run test_summary();plot.tests to produce a test summary and plot argument combinations associated with 'error' states.  
 
 ### Part 1: Preliminary Analysis
 _Do not run unless you have ~ half an hour for over 40K tests. Run code from 'Part 2' below._

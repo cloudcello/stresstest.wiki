@@ -1,4 +1,4 @@
-**Draft**
+**Draft (a different example will be used soon)**
 
 The need to assure fault tolerance usually arises in the context of time consuming operations. Such operations might include, for example, long parameter set scans using functions built upon Fortran or C code. While errors in R could be caught using try/tryCatch/etc., error states arising outside the R language environment might cause crashes and lost CPU time.
 
@@ -175,7 +175,7 @@ Stresstest: Summary
 ![plot.test_output](http://i.imgur.com/7iEYrCX.png)
 
 The chart clearly shows that the middle option of the argument 'weights' has the most associated error outcomes. This was visible from the text summary as well.  
-At the same time, the 3rd option of the argument 'method' is associated with fewer errors than the rest. A closer examination showed that this option ("historical") is no longer supported by the code.
+At the same time, the 3rd option of the argument 'method' is associated with fewer errors than the rest. This info might be useful when prioritizing debugging.
 
 ### Conclusion
 This small demonstration shows how one can find spots in the code that might require attention using brute force stress testing and visual analysis.

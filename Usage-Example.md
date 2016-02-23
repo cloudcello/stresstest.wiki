@@ -2,7 +2,7 @@
 
 The need to assure fault tolerance usually arises in the context of time consuming operations. Such operations might include, for example, long parameter set scans using functions built upon Fortran or C code. While errors in R could be caught using try/tryCatch/etc., error states arising outside the R language environment might cause crashes and lost CPU time.
 
-This package allows to identify arguments that cause errors. The package can also help in debugging and adjusting undesirable behavior of a function.
+This package allows to isolate and fix bugs through identifying parameter combinations that cause errors within a function.
 
 The testing process involves 4 simple steps:  
 1) Create a register `(r)` of all the argument options to be tested.  

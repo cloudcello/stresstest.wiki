@@ -4,8 +4,7 @@ The need to assure fault tolerance usually arises in the context of time consumi
 
 This package allows to identify arguments that cause errors. The package can also help in debugging and adjusting undesirable behavior of a function.
 
-The testing process involves 4 simple steps.
-
+The testing process involves 4 simple steps:  
 1) Create a register `(r)` of all the argument options to be tested.  
 2) Run `generate.argset(r)` to generate all possible combinations of argument values.  
 3) Run `apply.argset(FUN="function")` to run the test.  
@@ -16,7 +15,7 @@ The following example goes through this process twice: the first time -- to iden
 ### Test 1: Identifying Arguments
 _Do not run unless you have time for over 40K tests. Use code from 'Test 2' below._
 ``` r
-# Step 1: creating sets of arguments
+# Step 1: Create an argument 'register'
 r <- list()
 r$R                = list( pr )
 r$p                = list( 0.95, "__MISSING__" )
@@ -30,7 +29,7 @@ r$m3               = list( "NULL", "__MISSING__" )
 r$m4               = list( "NULL", "__MISSING__" )
 r$invert           = list( "TRUE", "FALSE", "__MISSING__" )
 r$operational      = list( "TRUE", "FALSE", "__MISSING__" )
-str(r) # visually double-check the result
+str(r) # To double-check the result visually
 
 # Step 2: Generate all argument-option combinations
 generate.argset(arg_register = r)
@@ -110,9 +109,11 @@ Stresstest: Summary
 The summary above shows that the main arguments that might potentially explain the variability in the 'error' outcome are 3, 5, and 6. So it makes sense to make a smaller test and study each combination of arguments. This has been done just below.
 ***
 
-### Part 2: Identifying Specific Combinations
+### Test 2: Identifying Specific Combinations
 _Run the following as an example (36 tests should take just a couple of seconds)._
 ``` r
+# Step 1: Create an argument 'register' 
+#         simply commenting out the unneeded parts of the initial 'register' from Test 1
 r <- list()
 r$R                = list( pr )
 # r$p                = list( 0.95, "__MISSING__" )

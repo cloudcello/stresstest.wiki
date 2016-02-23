@@ -177,5 +177,5 @@ At the same time, the 3rd option of the argument 'method' is associated with few
 This small demonstration shows how one can find spots in the code that might require attention using brute force stress testing and visual analysis.
 
 ### PS
-The error log from the second test (Part 2) can be viewed [here](https://www.irccloud.com/pastebin/8JkiISjK/).
-The 'parallel plot' from the first iteration (Part 1) can be viewed [here](http://i.imgur.com/EMdXfTX.png)
+The error log from the second test (Part 2) can be viewed [here](https://www.irccloud.com/pastebin/8JkiISjK/).  
+The 'parallel plot' from the first iteration (Part 1) can be viewed [here](http://i.imgur.com/EMdXfTX.png).  

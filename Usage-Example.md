@@ -13,7 +13,7 @@ The testing process involves 4 simple steps:
 The following example goes through this process twice: the first time -- to identify what arguments are associated with errors, and the second time -- to identify specific combinations of values for those arguments.
 
 ### Test 1: Identifying Arguments
-_Do not run unless you have time for over 40K tests. Use code from 'Test 2' below._
+_Do not run unless you have time for over 40K tests. Use code from 'Test 2' below (almost identical)._
 ``` r
 # Step 1: Create an argument 'register'
 r <- list()

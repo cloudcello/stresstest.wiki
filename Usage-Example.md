@@ -9,7 +9,7 @@ The stress testing process involves 4 simple steps:
 1) Create a register (r) of all the argument options to be tested.  
 2) Run generate.argset(r) to generate all possible combinations of arguments.  
 3) Run apply.argset(FUN="function") to run the test.  
-4) Run test_summary();plot.tests to produce a test summary and plot argument combinations associated with 'error' states.  
+4) Run test_summary();plot.tests() to produce a test summary and plot argument combinations associated with 'error' states.  
 
 ### Part 1: Preliminary Analysis
 _Do not run unless you have ~ half an hour for over 40K tests. Run code from 'Part 2' below._

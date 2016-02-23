@@ -2,7 +2,7 @@
 
 The need to assure fault tolerance usually arises in the context of time consuming operations. Such operations might include, for example, long parameter set scans using functions built upon Fortran or C code. While errors in R could be caught using try/tryCatch/etc., error states arising outside the R language environment might cause crashes and lost CPU time.
 
-This package allows to perform stress testing on a function to find out know what specific combination of inputs force a function to generate errors.
+This package allows to identify arguments that cause errors. It also can help in debugging and adjusting undesirable behavior of a function.
 
 The stress testing process involves 4 simple steps:
 

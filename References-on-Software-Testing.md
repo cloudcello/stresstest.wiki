@@ -8,3 +8,7 @@
 * http://pages.cs.wisc.edu/~bart/fuzz/  
 * https://en.wikipedia.org/wiki/Fuzz_testing
 * https://en.wikipedia.org/wiki/Boundary-value_analysis
+
+### Noteworthy Blog Posts
+* http://www.r-bloggers.com/living-it-up-with-computational-errors/
+* Validation inside pipes http://www.r-bloggers.com/the-ensurer-package-validation-inside-pipes/

@@ -109,7 +109,7 @@ Stresstest: Summary
 The summary above shows that the main arguments that might potentially explain the variability in the 'error' outcome are 3, 5, and 6. So it makes sense to make a smaller test and study each combination of arguments. This has been done just below.
 ***
 
-### Test 2: Identifying Specific Combinations
+### Test 2: Identifying Specific Combinations (Test Case Reduction)
 _Run the following as an example (36 tests should take just a couple of seconds)._
 ``` r
 # Step 1: Create an argument 'register' 
